@@ -239,8 +239,20 @@ export default function ToolsLayout({
               <span className="text-sm font-medium hidden sm:inline">Contribute</span>
             </a>
           </div>
-          <div className="text-xs text-gray-500 mt-2">
-            Built by <a href="https://x.com/jasimvk" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Jasim</a>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-500">
+            <span>
+              Built by <a href="https://x.com/jasimvk" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">Jasim</a>
+            </span>
+            <span className="text-gray-300" aria-hidden="true">•</span>
+            <a
+              href="https://buymeacoffee.com/jasimvk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-600 hover:underline"
+              title="Support MyDebugTools"
+            >
+              Buy me a coffee
+            </a>
           </div>
         </footer>
       </main>

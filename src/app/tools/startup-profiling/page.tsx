@@ -214,9 +214,9 @@ ${profileData.metrics.map(m => `${m.name}: ${m.duration}ms (${m.phase})`).join('
                   <div className="text-sm text-purple-600 font-medium">JavaScript Init</div>
                   <div className="text-2xl font-bold text-purple-900">{profileData.jsInitTime}ms</div>
                 </div>
-                <div className="bg-orange-50 p-4 rounded-lg">
-                  <div className="text-sm text-orange-600 font-medium">Native Init</div>
-                  <div className="text-2xl font-bold text-orange-900">{profileData.nativeInitTime}ms</div>
+                <div className="bg-zinc-50 p-4 rounded-lg">
+                  <div className="text-sm text-zinc-600 font-medium">Native Init</div>
+                  <div className="text-2xl font-bold text-zinc-900">{profileData.nativeInitTime}ms</div>
                 </div>
               </div>
 
@@ -231,7 +231,7 @@ ${profileData.metrics.map(m => `${m.name}: ${m.duration}ms (${m.phase})`).join('
                         <div
                           className={`absolute h-full rounded ${
                             metric.phase === 'js-init' ? 'bg-purple-500' :
-                            metric.phase === 'native-init' ? 'bg-orange-500' :
+                            metric.phase === 'native-init' ? 'bg-zinc-500' :
                             metric.phase === 'render' ? 'bg-green-500' :
                             metric.phase === 'network' ? 'bg-blue-500' :
                             'bg-gray-500'

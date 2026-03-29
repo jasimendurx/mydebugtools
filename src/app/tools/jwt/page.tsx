@@ -67,7 +67,7 @@ export default function JWTDecoder() {
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <KeyIcon className="h-8 w-8 text-[#FF6C37]" />
+              <KeyIcon className="h-8 w-8 text-zinc-900" />
               <h1 className="text-3xl font-bold text-gray-900">JWT Decoder</h1>
             </div>
             <p className="text-gray-600">Decode and verify JSON Web Tokens</p>
@@ -84,11 +84,11 @@ export default function JWTDecoder() {
             onChange={(e) => setToken(e.target.value)}
             onKeyDown={handleKeyPress}
             placeholder="Paste your JWT token here..."
-            className="flex-1 p-3 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37]"
+            className="flex-1 p-3 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900"
           />
           <button
             onClick={decodeToken}
-            className="flex items-center gap-2 bg-[#FF6C37] text-white px-6 py-3 rounded-lg hover:bg-[#ff5722] transition-colors font-medium"
+            className="flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-lg hover:bg-zinc-800 transition-colors font-medium"
             title="Decode JWT (Cmd/Ctrl + Enter)"
           >
             <KeyIcon className="h-5 w-5" />
@@ -175,7 +175,7 @@ export default function JWTDecoder() {
           <h2 className="text-lg font-semibold text-gray-900">Token Information</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {payload?.exp && (
-              <div className="p-4 bg-[#FFF5F2] border border-[#FFD4C8] rounded-lg">
+              <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-lg">
                 <div className="text-sm font-medium text-gray-600">Expires</div>
                 <div className="text-gray-900 font-semibold">
                   {new Date(payload.exp * 1000).toLocaleString()}
@@ -183,7 +183,7 @@ export default function JWTDecoder() {
               </div>
             )}
             {payload?.iat && (
-              <div className="p-4 bg-[#FFF5F2] border border-[#FFD4C8] rounded-lg">
+              <div className="p-4 bg-zinc-50 border border-zinc-200 rounded-lg">
                 <div className="text-sm font-medium text-gray-600">Issued At</div>
                 <div className="text-gray-900 font-semibold">
                   {new Date(payload.iat * 1000).toLocaleString()}
@@ -219,36 +219,36 @@ export default function JWTDecoder() {
           </p>
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start gap-2">
-              <span className="font-semibold text-[#FF6C37]">•</span>
+              <span className="font-semibold text-zinc-900">•</span>
               <span>Compact, URL-safe token format</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="font-semibold text-[#FF6C37]">•</span>
+              <span className="font-semibold text-zinc-900">•</span>
               <span>Self-contained with user information</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="font-semibold text-[#FF6C37]">•</span>
+              <span className="font-semibold text-zinc-900">•</span>
               <span>Digitally signed for verification</span>
             </li>
           </ul>
         </div>
 
-        <div className="bg-[#FFF5F2] rounded-lg p-6 border border-[#FFD4C8]">
+        <div className="bg-zinc-50 rounded-lg p-6 border border-zinc-200">
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Security Note</h3>
           <p className="text-sm text-gray-700 mb-3">
             This decoder only decodes the JWT - it does not verify the signature.
           </p>
           <ul className="space-y-2 text-sm text-gray-700">
             <li className="flex items-start gap-2">
-              <span className="font-semibold text-[#FF6C37]">•</span>
+              <span className="font-semibold text-zinc-900">•</span>
               <span>Do not trust the decoded data without verification</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="font-semibold text-[#FF6C37]">•</span>
+              <span className="font-semibold text-zinc-900">•</span>
               <span>Always validate tokens on your server</span>
             </li>
             <li className="flex items-start gap-2">
-              <span className="font-semibold text-[#FF6C37]">•</span>
+              <span className="font-semibold text-zinc-900">•</span>
               <span>Never expose your secret keys in client-side code</span>
             </li>
           </ul>

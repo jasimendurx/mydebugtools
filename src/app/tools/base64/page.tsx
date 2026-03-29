@@ -307,7 +307,7 @@ export default function Base64Tools() {
                     onClick={() => setFileType('image')}
                     className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                       fileType === 'image'
-                        ? 'bg-[#FF6C37] text-white'
+                        ? 'bg-zinc-900 text-white'
                         : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                     }`}
                   >
@@ -318,7 +318,7 @@ export default function Base64Tools() {
                     onClick={() => setFileType('pdf')}
                     className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                       fileType === 'pdf'
-                        ? 'bg-[#FF6C37] text-white'
+                        ? 'bg-zinc-900 text-white'
                         : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                     }`}
                   >
@@ -334,7 +334,7 @@ export default function Base64Tools() {
                     onClick={() => setFileType('text')}
                     className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                       fileType === 'text'
-                        ? 'bg-[#FF6C37] text-white'
+                        ? 'bg-zinc-900 text-white'
                         : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                     }`}
                   >
@@ -345,7 +345,7 @@ export default function Base64Tools() {
                     onClick={() => setFileType('image')}
                     className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                       fileType === 'image'
-                        ? 'bg-[#FF6C37] text-white'
+                        ? 'bg-zinc-900 text-white'
                         : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                     }`}
                   >
@@ -356,7 +356,7 @@ export default function Base64Tools() {
                     onClick={() => setFileType('pdf')}
                     className={`flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded transition-colors ${
                       fileType === 'pdf'
-                        ? 'bg-[#FF6C37] text-white'
+                        ? 'bg-zinc-900 text-white'
                         : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                     }`}
                   >
@@ -365,7 +365,7 @@ export default function Base64Tools() {
                   </button>
                   <button
                     onClick={decodeBase64}
-                    className="px-3 py-1.5 text-xs font-medium bg-[#FF6C37] text-white rounded hover:bg-[#ff5722] transition-colors"
+                    className="px-3 py-1.5 text-xs font-medium bg-zinc-900 text-white rounded hover:bg-zinc-800 transition-colors"
                   >
                     Decode
                   </button>
@@ -410,7 +410,7 @@ export default function Base64Tools() {
                     </div>
                   </div>
                 ) : (
-                  <label className="w-full h-full flex flex-col items-center justify-center cursor-pointer bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 hover:border-[#FF6C37] transition-colors">
+                  <label className="w-full h-full flex flex-col items-center justify-center cursor-pointer bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 hover:border-zinc-900 transition-colors">
                     <div className="flex flex-col items-center gap-3">
                       <div className="p-4 rounded-full bg-white border border-gray-200">
                         <ArrowUpTrayIcon className="h-8 w-8 text-gray-400" />
@@ -439,7 +439,7 @@ export default function Base64Tools() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Paste your Base64 encoded string here..."
-                className="w-full h-full p-4 font-mono text-sm bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37] resize-none"
+                className="w-full h-full p-4 font-mono text-sm bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 resize-none"
               />
             )}
           </div>
@@ -465,7 +465,7 @@ export default function Base64Tools() {
             {isLoading ? (
               <div className="h-full flex items-center justify-center">
                 <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-gray-300 border-t-[#FF6C37]"></div>
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-gray-300 border-t-zinc-900"></div>
                   Processing...
                 </div>
               </div>
@@ -475,7 +475,7 @@ export default function Base64Tools() {
                   <textarea
                     value={output}
                     readOnly
-                    className="w-full h-full p-4 font-mono text-xs bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37] resize-none"
+                    className="w-full h-full p-4 font-mono text-xs bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 resize-none"
                   />
                 </div>
               ) : (
@@ -484,7 +484,7 @@ export default function Base64Tools() {
                     <textarea
                       value={output}
                       readOnly
-                      className="w-full h-full p-4 font-mono text-sm bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37] resize-none"
+                      className="w-full h-full p-4 font-mono text-sm bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 resize-none"
                     />
                   ) : (
                     <div className="h-full flex items-center justify-center bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">

@@ -67,7 +67,7 @@ const templates: Record<string, { name: string; icon: string; html: string }> = 
   newsletter: {
     name: "Email Newsletter",
     icon: "\u{1F4F0}",
-    html: '<div style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><table width="100%" cellpadding="0" cellspacing="0" style="background:#FF6C37;border-radius:8px 8px 0 0"><tr><td style="padding:24px 32px;text-align:center;color:white"><h1 style="margin:0;font-size:28px">\u{1F4F0} Weekly Newsletter</h1><p style="margin:8px 0 0;opacity:0.9">Your weekly dose of updates</p></td></tr></table><div style="padding:32px;background:white;border:1px solid #e5e7eb"><h2 style="color:#1a1a2e;margin:0 0 12px">Featured Story</h2><p style="color:#555;line-height:1.6">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><a href="#" style="display:inline-block;padding:10px 24px;background:#FF6C37;color:white;text-decoration:none;border-radius:6px;font-weight:bold;margin:16px 0">Read More \u2192</a><hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0"><h2 style="color:#1a1a2e;margin:0 0 12px">Quick Updates</h2><ul style="color:#555;line-height:1.8;padding-left:20px"><li>Update one goes here</li><li>Update two goes here</li><li>Update three goes here</li></ul></div></div>',
+    html: '<div style="max-width:600px;margin:0 auto;font-family:Arial,Helvetica,sans-serif"><table width="100%" cellpadding="0" cellspacing="0" style="background:#09090b;border-radius:8px 8px 0 0"><tr><td style="padding:24px 32px;text-align:center;color:white"><h1 style="margin:0;font-size:28px">\u{1F4F0} Weekly Newsletter</h1><p style="margin:8px 0 0;opacity:0.9">Your weekly dose of updates</p></td></tr></table><div style="padding:32px;background:white;border:1px solid #e5e7eb"><h2 style="color:#1a1a2e;margin:0 0 12px">Featured Story</h2><p style="color:#555;line-height:1.6">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p><a href="#" style="display:inline-block;padding:10px 24px;background:#09090b;color:white;text-decoration:none;border-radius:6px;font-weight:bold;margin:16px 0">Read More \u2192</a><hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0"><h2 style="color:#1a1a2e;margin:0 0 12px">Quick Updates</h2><ul style="color:#555;line-height:1.8;padding-left:20px"><li>Update one goes here</li><li>Update two goes here</li><li>Update three goes here</li></ul></div></div>',
   },
   report: {
     name: "Simple Report",
@@ -84,7 +84,7 @@ const templates: Record<string, { name: string; icon: string; html: string }> = 
   embed: {
     name: "Embeddable Widget",
     icon: "\u{1F9E9}",
-    html: '<div style="max-width:400px;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;font-family:Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.08)"><div style="padding:20px;background:#fff"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div style="width:48px;height:48px;border-radius:50%;background:#FF6C37;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:bold">JD</div><div><strong style="display:block">Jane Doe</strong><span style="color:#888;font-size:13px">Product Designer</span></div></div><p style="color:#333;line-height:1.6;margin:0 0 16px">\u201CThis tool has completely transformed our workflow. Highly recommend it to any team!\u201D</p><div style="display:flex;gap:4px;color:#FF6C37;font-size:18px">\u2605\u2605\u2605\u2605\u2605</div></div><div style="padding:12px 20px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:center"><a href="#" style="color:#FF6C37;text-decoration:none;font-weight:600;font-size:14px">View all reviews \u2192</a></div></div>',
+    html: '<div style="max-width:400px;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;font-family:Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,0.08)"><div style="padding:20px;background:#fff"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px"><div style="width:48px;height:48px;border-radius:50%;background:#09090b;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:bold">JD</div><div><strong style="display:block">Jane Doe</strong><span style="color:#888;font-size:13px">Product Designer</span></div></div><p style="color:#333;line-height:1.6;margin:0 0 16px">\u201CThis tool has completely transformed our workflow. Highly recommend it to any team!\u201D</p><div style="display:flex;gap:4px;color:#09090b;font-size:18px">\u2605\u2605\u2605\u2605\u2605</div></div><div style="padding:12px 20px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:center"><a href="#" style="color:#09090b;text-decoration:none;font-weight:600;font-size:14px">View all reviews \u2192</a></div></div>',
   },
 };
 
@@ -225,7 +225,7 @@ function FmtBtn({ onClick, active, title, children, className: extraCls }: { onC
       title={title}
       className={`inline-flex items-center justify-center w-8 h-8 text-[13px] rounded-md transition-all duration-150 border-none cursor-pointer shrink-0 ${
         active
-          ? "bg-[#FF6C37] text-white shadow-sm"
+          ? "bg-zinc-900 text-white shadow-sm"
           : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
       } ${extraCls || ""}`}
     >
@@ -547,7 +547,7 @@ export default function HTMLEditorPage() {
             <div className="grid grid-cols-2 gap-3">
               {Object.entries(templates).map(([key, t]) => (
                 <button key={key} onClick={() => { setHtmlSource(t.html); syncCodeToVisual(t.html); setShowTemplates(false); notify('Loaded "' + t.name + '"'); }}
-                  className="flex items-center gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-[#FF6C37] hover:bg-orange-50 transition-all text-left">
+                  className="flex items-center gap-3 p-4 rounded-lg border-2 border-gray-200 hover:border-zinc-900 hover:bg-zinc-50 transition-all text-left">
                   <span className="text-2xl">{t.icon}</span>
                   <span className="font-semibold text-gray-900 text-sm">{t.name}</span>
                 </button>
@@ -607,7 +607,7 @@ export default function HTMLEditorPage() {
 
           {/* Right: View actions */}
           <div className="flex items-center gap-1.5">
-            <button onClick={() => setShowReference(!showReference)} className={`toolbar-btn ${showReference ? "!bg-[#FF6C37] !text-white !shadow-sm" : ""}`} title="HTML & CSS Reference">
+            <button onClick={() => setShowReference(!showReference)} className={`toolbar-btn ${showReference ? "!bg-zinc-900 !text-white !shadow-sm" : ""}`} title="HTML & CSS Reference">
               <InformationCircleIcon className="h-4 w-4" /><span className="hidden sm:inline">Reference</span>
             </button>
             <button onClick={() => setIsFullscreen(!isFullscreen)} className="toolbar-btn" title="Toggle Fullscreen">
@@ -626,7 +626,7 @@ export default function HTMLEditorPage() {
                 <div className="flex items-center bg-gray-100 rounded-md p-0.5 mr-2 shrink-0">
                   {(["desktop", "tablet", "mobile"] as const).map((d) => (
                     <button key={d} onClick={() => setPreviewDevice(d)} 
-                      className={`w-7 h-7 flex items-center justify-center rounded transition-colors ${previewDevice === d ? "bg-white text-[#FF6C37] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                      className={`w-7 h-7 flex items-center justify-center rounded transition-colors ${previewDevice === d ? "bg-white text-zinc-900 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
                       title={`${d.charAt(0).toUpperCase() + d.slice(1)} View`}
                     >
                       {d === "desktop" ? <ComputerDesktopIcon className="h-4 w-4" /> : d === "tablet" ? <DeviceTabletIcon className="h-4 w-4" /> : <DevicePhoneMobileIcon className="h-4 w-4" />}
@@ -635,7 +635,7 @@ export default function HTMLEditorPage() {
                 </div>
                 <div className="flex items-center gap-1 mr-2 shrink-0">
                   <button onClick={() => setPreviewMode(previewMode === "normal" ? "email" : "normal")} 
-                    className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded border transition-colors ${previewMode === "email" ? "bg-[#FF6C37] border-[#FF6C37] text-white" : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"}`}
+                    className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded border transition-colors ${previewMode === "email" ? "bg-zinc-900 border-[#09090b] text-white" : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"}`}
                     title="Toggle Email Compatibility Mode"
                   >
                     {previewMode === "email" ? "Email Mode" : "Normal"}
@@ -671,7 +671,7 @@ export default function HTMLEditorPage() {
                     editor.isActive("blockquote") ? "blockquote" :
                     "p"
                   }
-                  className="h-8 px-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37] cursor-pointer hover:border-gray-300 transition-colors shrink-0" 
+                  className="h-8 px-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900 cursor-pointer hover:border-gray-300 transition-colors shrink-0" 
                   title="Block Format"
                 >
                   <option value="p">¶ Paragraph</option>
@@ -696,7 +696,7 @@ export default function HTMLEditorPage() {
                     });
                   }} 
                   value={editor.getAttributes("textStyle").fontFamily || ""}
-                  className="h-8 px-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37] cursor-pointer hover:border-gray-300 transition-colors shrink-0" 
+                  className="h-8 px-2 text-xs bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900 cursor-pointer hover:border-gray-300 transition-colors shrink-0" 
                   title="Font Family"
                 >
                   <option value="">System Default</option>
@@ -764,12 +764,12 @@ export default function HTMLEditorPage() {
                             }
                           }}
                           placeholder="#000000"
-                          className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37] font-mono"
+                          className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900 font-mono"
                         />
                         <button
                           onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
                           onClick={() => { editor.chain().focus().setColor(customTextColor).run(); setShowColorPicker(null); }}
-                          className="px-2 py-1.5 text-[10px] font-bold bg-[#FF6C37] text-white rounded-md hover:bg-[#e5612f] transition-colors shrink-0"
+                          className="px-2 py-1.5 text-[10px] font-bold bg-zinc-900 text-white rounded-md hover:bg-zinc-800 transition-colors shrink-0"
                         >
                           Apply
                         </button>
@@ -790,7 +790,7 @@ export default function HTMLEditorPage() {
                       <button
                         onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
                         onClick={() => { editor.chain().focus().unsetColor().run(); setShowColorPicker(null); }}
-                        className="mt-2 w-full text-xs text-gray-400 hover:text-[#FF6C37] py-1 transition-colors border-t border-gray-100"
+                        className="mt-2 w-full text-xs text-gray-400 hover:text-zinc-900 py-1 transition-colors border-t border-gray-100"
                       >
                         ✕ Remove color
                       </button>
@@ -842,12 +842,12 @@ export default function HTMLEditorPage() {
                             }
                           }}
                           placeholder="#ffff00"
-                          className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37] font-mono"
+                          className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900 font-mono"
                         />
                         <button
                           onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
                           onClick={() => { editor.chain().focus().setHighlight({ color: customBgColor }).run(); setShowColorPicker(null); }}
-                          className="px-2 py-1.5 text-[10px] font-bold bg-[#FF6C37] text-white rounded-md hover:bg-[#e5612f] transition-colors shrink-0"
+                          className="px-2 py-1.5 text-[10px] font-bold bg-zinc-900 text-white rounded-md hover:bg-zinc-800 transition-colors shrink-0"
                         >
                           Apply
                         </button>
@@ -868,7 +868,7 @@ export default function HTMLEditorPage() {
                       <button
                         onMouseDown={(e) => { e.preventDefault(); e.stopPropagation(); }}
                         onClick={() => { editor.chain().focus().unsetHighlight().run(); setShowColorPicker(null); }}
-                        className="mt-2 w-full text-xs text-gray-400 hover:text-[#FF6C37] py-1 transition-colors border-t border-gray-100"
+                        className="mt-2 w-full text-xs text-gray-400 hover:text-zinc-900 py-1 transition-colors border-t border-gray-100"
                       >
                         ✕ Remove highlight
                       </button>
@@ -937,15 +937,15 @@ export default function HTMLEditorPage() {
                       <div className="flex items-center gap-3 mb-3">
                         <div className="flex-1">
                           <label className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1 block">Rows</label>
-                          <input type="number" min={1} max={20} value={tableRows} onChange={(e) => setTableRows(+e.target.value)} className="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37]" />
+                          <input type="number" min={1} max={20} value={tableRows} onChange={(e) => setTableRows(+e.target.value)} className="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900" />
                         </div>
                         <div className="flex-1">
                           <label className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1 block">Cols</label>
-                          <input type="number" min={1} max={10} value={tableCols} onChange={(e) => setTableCols(+e.target.value)} className="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37]" />
+                          <input type="number" min={1} max={10} value={tableCols} onChange={(e) => setTableCols(+e.target.value)} className="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900" />
                         </div>
                       </div>
                       <button onClick={() => { editor.chain().focus().insertTable({ rows: tableRows, cols: tableCols, withHeaderRow: true }).run(); setShowInsertTable(false); }}
-                        className="w-full py-2 text-xs font-semibold bg-[#FF6C37] text-white rounded-lg hover:bg-[#e5612f] transition-colors shadow-sm">
+                        className="w-full py-2 text-xs font-semibold bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition-colors shadow-sm">
                         Insert Table
                       </button>
                     </div>
@@ -987,8 +987,8 @@ export default function HTMLEditorPage() {
           {showFindReplace && (
             <div className="flex items-center gap-2 mt-2 pt-2 border-t border-gray-100">
               <MagnifyingGlassIcon className="h-4 w-4 text-gray-400 shrink-0" />
-              <input value={findText} onChange={(e) => setFindText(e.target.value)} placeholder="Find…" className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-md w-36 focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37]" autoFocus />
-              <input value={replaceText} onChange={(e) => setReplaceText(e.target.value)} placeholder="Replace…" className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-md w-36 focus:outline-none focus:ring-2 focus:ring-[#FF6C37]/30 focus:border-[#FF6C37]" />
+              <input value={findText} onChange={(e) => setFindText(e.target.value)} placeholder="Find…" className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-md w-36 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900" autoFocus />
+              <input value={replaceText} onChange={(e) => setReplaceText(e.target.value)} placeholder="Replace…" className="px-2.5 py-1.5 text-xs border border-gray-200 rounded-md w-36 focus:outline-none focus:ring-2 focus:ring-zinc-900/20 focus:border-zinc-900" />
               <button onClick={() => handleFindReplace(false)} className="px-3 py-1.5 text-xs font-medium bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Replace</button>
               <button onClick={() => handleFindReplace(true)} className="px-3 py-1.5 text-xs font-medium bg-gray-100 hover:bg-gray-200 rounded-md transition-colors">Replace All</button>
               <button onClick={() => setShowFindReplace(false)} className="w-6 h-6 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors">
@@ -1036,7 +1036,7 @@ export default function HTMLEditorPage() {
                   }
                 }}
                 spellCheck={false}
-                className="w-full h-full bg-[#1e1e2e] text-[#cdd6f4] caret-[#FF6C37] resize-none outline-none p-4 selection:bg-[#FF6C37]/30"
+                className="w-full h-full bg-[#1e1e2e] text-[#cdd6f4] caret-zinc-900 resize-none outline-none p-4 selection:bg-zinc-900/30"
                 style={{ fontSize: "13px", lineHeight: "1.6", fontFamily: "'JetBrains Mono', 'Fira Code', Consolas, monospace", tabSize: 2 }}
               />
             </div>
@@ -1053,12 +1053,12 @@ export default function HTMLEditorPage() {
               </div>
               <div className="flex gap-1 mb-2">
                 {(["elements", "css"] as const).map((t) => (
-                  <button key={t} onClick={() => setRefTab(t)} className={`flex-1 px-2 py-1 text-xs font-medium rounded-md transition-colors ${refTab === t ? "bg-[#FF6C37] text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
+                  <button key={t} onClick={() => setRefTab(t)} className={`flex-1 px-2 py-1 text-xs font-medium rounded-md transition-colors ${refTab === t ? "bg-zinc-900 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`}>
                     {t === "elements" ? "\uD83C\uDFF7\uFE0F HTML Elements" : "\uD83C\uDFA8 CSS Properties"}
                   </button>
                 ))}
               </div>
-              <input value={refSearch} onChange={(e) => setRefSearch(e.target.value)} placeholder={refTab === "elements" ? "Search elements\u2026" : "Search properties\u2026"} className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-[#FF6C37] bg-white" />
+              <input value={refSearch} onChange={(e) => setRefSearch(e.target.value)} placeholder={refTab === "elements" ? "Search elements\u2026" : "Search properties\u2026"} className="w-full px-2.5 py-1.5 text-xs border border-gray-200 rounded-md focus:outline-none focus:ring-1 focus:ring-zinc-900 bg-white" />
             </div>
             <div className="flex-1 overflow-y-auto">
               {refTab === "elements" ? (
@@ -1069,9 +1069,9 @@ export default function HTMLEditorPage() {
                     <div key={group.category}>
                       <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-wider">{group.category}</div>
                       {filtered.map((item, i) => (
-                        <button key={i} onClick={() => insertSnippet(item.code)} className="w-full text-left px-3 py-2 border-b border-gray-50 hover:bg-orange-50 transition-colors group/ref">
+                        <button key={i} onClick={() => insertSnippet(item.code)} className="w-full text-left px-3 py-2 border-b border-gray-50 hover:bg-zinc-50 transition-colors group/ref">
                           <div className="flex items-center justify-between">
-                            <code className="text-xs font-semibold text-[#FF6C37]" dangerouslySetInnerHTML={{ __html: item.tag }} />
+                            <code className="text-xs font-semibold text-zinc-900" dangerouslySetInnerHTML={{ __html: item.tag }} />
                             <span className="text-[10px] text-gray-400 opacity-0 group-hover/ref:opacity-100 transition-opacity">click to insert</span>
                           </div>
                           <div className="text-[11px] text-gray-500 mt-0.5">{item.desc}</div>
@@ -1088,12 +1088,12 @@ export default function HTMLEditorPage() {
                     <div key={group.category}>
                       <div className="px-3 py-1.5 bg-gray-50 border-b border-gray-100 text-[10px] font-bold text-gray-500 uppercase tracking-wider">{group.category}</div>
                       {filtered.map((item, i) => (
-                        <button key={i} onClick={() => { navigator.clipboard.writeText(item.example); notify("Copied: " + item.example, "info"); }} className="w-full text-left px-3 py-2 border-b border-gray-50 hover:bg-orange-50 transition-colors group/ref">
+                        <button key={i} onClick={() => { navigator.clipboard.writeText(item.example); notify("Copied: " + item.example, "info"); }} className="w-full text-left px-3 py-2 border-b border-gray-50 hover:bg-zinc-50 transition-colors group/ref">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-semibold text-[#1e1e2e]">{item.name}</span>
                             <span className="text-[10px] text-gray-400 opacity-0 group-hover/ref:opacity-100 transition-opacity">click to copy</span>
                           </div>
-                          <code className="text-[11px] text-[#FF6C37] block mt-0.5">{item.example}</code>
+                          <code className="text-[11px] text-zinc-900 block mt-0.5">{item.example}</code>
                           <div className="text-[11px] text-gray-400 mt-0.5">{item.desc}</div>
                         </button>
                       ))}
@@ -1115,7 +1115,7 @@ export default function HTMLEditorPage() {
         </div>
         <div className="flex items-center gap-4">
           <span className="capitalize">{mode} mode</span>
-          <span className="text-[#FF6C37] font-medium">Tiptap Editor</span>
+          <span className="text-zinc-900 font-medium">Tiptap Editor</span>
         </div>
       </div>
 
@@ -1167,7 +1167,7 @@ export default function HTMLEditorPage() {
         .tiptap-editor ul, .tiptap-editor ol { padding-left: 24px; margin: 0.5em 0; }
         .tiptap-editor li { margin: 0.25em 0; }
         .tiptap-editor blockquote {
-          border-left: 4px solid #ff6c37;
+          border-left: 4px solid #09090b;
           padding: 12px 20px;
           margin: 16px 0;
           background: #fff7f3;
@@ -1203,7 +1203,7 @@ export default function HTMLEditorPage() {
         .tiptap-editor .selectedCell { background: rgba(255, 108, 55, 0.1); }
         .tiptap-editor hr { border: none; border-top: 2px solid #e5e7eb; margin: 24px 0; }
         .tiptap-editor img { max-width: 100%; height: auto; border-radius: 8px; margin: 8px 0; }
-        .tiptap-editor a { color: #ff6c37; text-decoration: underline; }
+        .tiptap-editor a { color: #09090b; text-decoration: underline; }
         .tiptap-editor *::selection { background: rgba(255, 108, 55, 0.2); }
         .tiptap-editor p.is-editor-empty:first-child::before {
           content: attr(data-placeholder);
@@ -1219,7 +1219,7 @@ export default function HTMLEditorPage() {
           top: 0;
           bottom: -2px;
           width: 4px;
-          background: #ff6c37;
+          background: #09090b;
           pointer-events: none;
         }
         .tiptap-editor .resize-cursor { cursor: col-resize; }

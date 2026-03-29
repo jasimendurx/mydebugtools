@@ -194,8 +194,20 @@ export default function ToolsLayout({
                 <Link href="/terms-of-service" className="hover:text-gray-900">Terms</Link>
                 <Link href="/contact" className="hover:text-gray-900">Contact</Link>
               </div>
-              <div className="text-sm text-gray-600">
-                Developed & Maintained by <a href="https://x.com/jasimvk" target="_blank" rel="noopener noreferrer" className="text-gray-900 hover:text-[#FF6C37] font-medium">Jasim</a>
+              <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-gray-600">
+                <span>
+                  Developed & Maintained by <a href="https://x.com/jasimvk" target="_blank" rel="noopener noreferrer" className="text-gray-900 hover:text-[#FF6C37] font-medium">Jasim</a>
+                </span>
+                <span className="text-gray-300" aria-hidden="true">•</span>
+                <a
+                  href="https://buymeacoffee.com/jasimvk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-500 hover:text-[#FF6C37] transition-colors"
+                  title="Support MyDebugTools"
+                >
+                  Buy me a coffee
+                </a>
               </div>
             </div>
           </div>

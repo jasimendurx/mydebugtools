@@ -30,7 +30,7 @@ const tools = [
     name: 'API Tester',
     description: 'Test your APIs with a simple interface',
     path: '/tools/api',
-    imagePlaceholder: 'bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900 dark:to-orange-800'
+    imagePlaceholder: 'bg-gradient-to-br from-zinc-100 to-zinc-200 dark:from-zinc-900 dark:to-zinc-800'
   },
   {
     name: 'Icon Finder',

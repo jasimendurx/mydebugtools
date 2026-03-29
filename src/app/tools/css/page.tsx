@@ -588,7 +588,7 @@ ${css}
               </button>
               <button 
                 onClick={() => setShowExportPanel(!showExportPanel)}
-                className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors font-medium"
+                className="flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition-colors font-medium"
               >
                 <ArrowDownTrayIcon className="h-4 w-4" />
                 Export

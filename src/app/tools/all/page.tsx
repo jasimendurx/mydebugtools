@@ -1,195 +1,165 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import {
-  KeyIcon,
-  ArrowsRightLeftIcon,
-  DocumentTextIcon,
-  DocumentCheckIcon,
-  GlobeAltIcon,
-  BeakerIcon,
-  SparklesIcon,
-  CommandLineIcon,
-  PaintBrushIcon,
-  AdjustmentsHorizontalIcon,
-  CubeTransparentIcon,
-  BoltIcon,
-  BuildingLibraryIcon,
+  KeyIcon, ArrowsRightLeftIcon, DocumentTextIcon, DocumentCheckIcon,
+  GlobeAltIcon, BeakerIcon, CommandLineIcon, PaintBrushIcon,
+  AdjustmentsHorizontalIcon, CubeTransparentIcon, BoltIcon,
+  BuildingLibraryIcon, MagnifyingGlassIcon, ArrowRightIcon,
 } from '@heroicons/react/24/outline';
-import { CurlyBracesIcon, Terminal } from 'lucide-react';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import { CurlyBracesIcon } from 'lucide-react';
 
-// Complete tools list - same as layout
-const allTools = [
-  {
-    name: 'JSON Tools',
-    description: 'Format, validate, and beautify your JSON data',
-    path: '/tools/json',
-    icon: CurlyBracesIcon
-  },
-  {
-    name: 'JWT Decoder',
-    description: 'Decode and verify JWT tokens',
-    path: '/tools/jwt',
-    icon: KeyIcon
-  },
-  {
-    name: 'API Tester',
-    description: 'Test and debug REST APIs',
-    path: '/tools/api',
-    icon: BeakerIcon
-  },
-  {
-    name: 'HTTP Status',
-    description: 'HTTP status codes reference',
-    path: '/tools/http-status',
-    icon: GlobeAltIcon
-  },
-  {
-    name: 'Code Diff',
-    description: 'Compare code differences',
-    path: '/tools/code-diff',
-    icon: ArrowsRightLeftIcon
-  },
-  {
-    name: 'Base64',
-    description: 'Encode and decode Base64',
-    path: '/tools/base64',
-    icon: DocumentCheckIcon
-  },
-  {
-    name: 'Regex Tester',
-    description: 'Test regular expressions',
-    path: '/tools/regex',
-    icon: CommandLineIcon
-  },
-  {
-    name: 'Color Picker',
-    description: 'Pick and convert colors',
-    path: '/tools/color',
-    icon: PaintBrushIcon
-  },
-  {
-    name: 'CSS Tools',
-    description: 'Minify, beautify, validate CSS',
-    path: '/tools/css',
-    icon: AdjustmentsHorizontalIcon
-  },
-  {
-    name: 'HTML Tools',
-    description: 'Format, minify, validate HTML',
-    path: '/tools/html',
-    icon: DocumentTextIcon
-  },
-  {
-    name: 'Markdown Preview',
-    description: 'Live markdown editor',
-    path: '/tools/markdown',
-    icon: DocumentTextIcon
-  },
-  {
-    name: 'Icon Finder',
-    description: 'Search and download icons',
-    path: '/tools/icons',
-    icon: SparklesIcon
-  },
-  {
-    name: 'Crash Beautifier',
-    description: 'Format and analyze stack traces',
-    path: '/tools/crash-beautifier',
-    icon: BoltIcon
-  },
-  {
-    name: 'Build Diff',
-    description: 'Compare build outputs',
-    path: '/tools/build-diff',
-    icon: CubeTransparentIcon
-  },
-  {
-    name: 'Bundle Analyzer',
-    description: 'Analyze bundle sizes',
-    path: '/tools/bundle-analyzer',
-    icon: BuildingLibraryIcon
-  },
-  {
-    name: 'Database Query',
-    description: 'SQLite query tool',
-    path: '/tools/database',
-    icon: BuildingLibraryIcon
-  },
-  {
-    name: 'React Native Profiling',
-    description: 'Timeline visualization for profiling',
-    path: '/tools/startup-profiling',
-    icon: BoltIcon
-  },
+type Tool = {
+  name: string;
+  desc: string;
+  path: string;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  cat: string;
+  tag?: string;
+};
+
+const cats = [
+  { id: 'all',    label: 'All' },
+  { id: 'data',   label: 'Data & Encoding' },
+  { id: 'web',    label: 'Web & API' },
+  { id: 'code',   label: 'Code & Diff' },
+  { id: 'design', label: 'Design & CSS' },
+  { id: 'debug',  label: 'Debug' },
+];
+
+const tools: Tool[] = [
+  { name: 'JSON Formatter',    desc: 'Format, validate, tree-view JSON',                cat: 'data',   path: '/tools/json',             icon: CurlyBracesIcon,           tag: 'Popular' },
+  { name: 'Base64 Encoder',    desc: 'Encode/decode Base64 strings and binary files',   cat: 'data',   path: '/tools/base64',           icon: DocumentCheckIcon },
+  { name: 'JWT Decoder',       desc: 'Decode JWT and verify signatures & expiry',       cat: 'data',   path: '/tools/jwt',              icon: KeyIcon,                   tag: 'Popular' },
+  { name: 'Markdown Preview',  desc: 'Live GitHub-flavored markdown editor',            cat: 'data',   path: '/tools/markdown',         icon: DocumentTextIcon },
+  { name: 'API Tester',        desc: 'REST client with collections, auth & metrics',    cat: 'web',    path: '/tools/api',              icon: BeakerIcon,                tag: 'Flagship' },
+  { name: 'HTTP Status Codes', desc: 'Reference for all HTTP status codes',             cat: 'web',    path: '/tools/http-status',      icon: GlobeAltIcon },
+  { name: 'HTML Editor',       desc: 'WYSIWYG editor with email-safe HTML export',      cat: 'web',    path: '/tools/html',             icon: DocumentTextIcon },
+  { name: 'Code Diff',         desc: 'Side-by-side diff with syntax highlighting',      cat: 'code',   path: '/tools/code-diff',        icon: ArrowsRightLeftIcon },
+  { name: 'Regex Tester',      desc: 'Live regex with capture group details',           cat: 'code',   path: '/tools/regex',            icon: CommandLineIcon,           tag: 'New' },
+  { name: 'Build Diff',        desc: 'Compare build outputs between releases',          cat: 'code',   path: '/tools/build-diff',       icon: CubeTransparentIcon },
+  { name: 'Bundle Analyzer',   desc: 'Analyze JS bundle sizes',                         cat: 'code',   path: '/tools/bundle-analyzer',  icon: BuildingLibraryIcon },
+  { name: 'CSS Tools',         desc: 'Minify, beautify and validate CSS',               cat: 'design', path: '/tools/css',              icon: AdjustmentsHorizontalIcon },
+  { name: 'Color Picker',      desc: 'Convert HEX/RGB/HSL and generate palettes',      cat: 'design', path: '/tools/color',            icon: PaintBrushIcon },
+  { name: 'Icon Finder',       desc: 'Search icon packs, copy SVG or React code',      cat: 'design', path: '/tools/icons',            icon: CubeTransparentIcon },
+  { name: 'Crash Beautifier',  desc: 'Format stack traces and identify root causes',   cat: 'debug',  path: '/tools/crash-beautifier', icon: BoltIcon },
+  { name: 'Database Query',    desc: 'Run SQLite queries in-browser',                   cat: 'debug',  path: '/tools/database',         icon: BuildingLibraryIcon },
+  { name: 'RN Profiling',      desc: 'Timeline visualization for RN startup profiling',cat: 'debug',  path: '/tools/startup-profiling',icon: BoltIcon },
 ];
 
 export default function AllToolsPage() {
+  const [cat, setCat] = useState('all');
+  const [q, setQ] = useState('');
+
+  const filtered = tools.filter(t =>
+    (cat === 'all' || t.cat === cat) &&
+    (!q || t.name.toLowerCase().includes(q.toLowerCase()) || t.desc.toLowerCase().includes(q.toLowerCase()))
+  );
+
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header - Improved */}
-      <div className="bg-gradient-to-b from-white to-gray-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-16 md:py-20">
-          <h1 className="text-5xl md:text-6xl font-black text-gray-900 mb-4">
-            All Tools
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
-            Explore our complete collection of 30+ professional developer utilities
+    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+
+      {/* Header */}
+      <div className="section-divider" style={{ background: 'var(--bg-subtle)' }}>
+        <div className="max-w-5xl mx-auto px-6 py-8">
+          <h1 className="text-3xl font-black mb-1" style={{ color: 'var(--text-hi)' }}>All Tools</h1>
+          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+            {tools.length} free utilities — no signup, no paywall
           </p>
         </div>
       </div>
 
-      {/* Tools Grid - Improved Responsive Layout */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {allTools.map((tool) => {
-            const Icon = tool.icon;
-            return (
-              <Link
-                key={tool.path}
-                href={tool.path}
-                className="group relative bg-white rounded-xl border-2 border-gray-200 hover:border-[#FF6C37] hover:shadow-xl transition-all duration-300 p-6 flex flex-col hover:scale-105"
-              >
-                {/* Icon Container - Enhanced */}
-                <div className="inline-flex p-4 rounded-lg bg-gray-100 group-hover:bg-[#FF6C37] transition-all duration-300 mb-4 w-fit shadow-sm group-hover:shadow-md">
-                  <Icon className="h-7 w-7 text-gray-900 group-hover:text-white transition-colors" />
-                </div>
+      <div className="max-w-5xl mx-auto px-6 py-8">
 
-                {/* Title - Better Typography */}
-                <h3 className="text-lg font-bold text-gray-900 mb-2 leading-tight line-clamp-2">
-                  {tool.name}
-                </h3>
-
-                {/* Description - Improved */}
-                <p className="text-sm text-gray-600 mb-5 line-clamp-2 flex-1 leading-relaxed">
-                  {tool.description}
-                </p>
-
-                {/* Arrow CTA - Animated */}
-                <div className="flex items-center text-[#FF6C37] font-bold text-sm mt-auto group-hover:gap-1 transition-all">
-                  Try now
-                  <ArrowRightIcon className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
-            );
-          })}
+        {/* Search + filters */}
+        <div className="flex flex-col sm:flex-row gap-2.5 mb-8">
+          <div className="relative">
+            <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5"
+                                  style={{ color: 'var(--text-faint)' }} />
+            <input type="text" placeholder="Search…" value={q} onChange={e => setQ(e.target.value)}
+                   className="pl-8 pr-4 py-2 text-xs rounded-lg w-48 outline-none"
+                   style={{ background: 'var(--bg-page)', border: '1px solid var(--border-base)', color: 'var(--text-hi)' }} />
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {cats.map(c => (
+              <button key={c.id} onClick={() => setCat(c.id)}
+                      className="px-3 py-1.5 text-xs font-medium rounded-lg transition-all"
+                      style={{
+                        background: cat === c.id ? 'var(--text-hi)' : 'var(--bg-muted)',
+                        color: cat === c.id ? '#fafafa' : 'var(--text-muted)',
+                        border: cat === c.id ? '1px solid var(--text-hi)' : '1px solid var(--border-light)',
+                      }}>
+                {c.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Footer CTA Section - Enhanced */}
-        <div className="mt-20 text-center">
-          <div className="inline-block">
-            <p className="text-gray-600 mb-4 text-lg">
-              Can't find what you're looking for?
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-[#FF6C37] to-[#ff5722] hover:shadow-lg text-white font-semibold rounded-lg transition-all duration-200 transform hover:scale-105"
-            >
-              Get in Touch
-              <ArrowRightIcon className="h-5 w-5 ml-2" />
-            </Link>
+        {/* Grid */}
+        {filtered.length > 0 ? (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
+            {filtered.map(tool => {
+              const Icon = tool.icon;
+              return (
+                <Link key={tool.path} href={tool.path}
+                      className="group flex items-start gap-3 p-4 rounded-lg transition-all no-underline"
+                      style={{ background: 'var(--bg-page)', border: '1px solid var(--border-light)' }}
+                      onMouseEnter={e => {
+                        const el = e.currentTarget as HTMLElement;
+                        el.style.borderColor = 'var(--border-strong)';
+                        el.style.boxShadow = '0 2px 8px rgba(0,0,0,.05)';
+                      }}
+                      onMouseLeave={e => {
+                        const el = e.currentTarget as HTMLElement;
+                        el.style.borderColor = 'var(--border-light)';
+                        el.style.boxShadow = 'none';
+                      }}>
+                  <div className="p-1.5 rounded-md flex-shrink-0 mt-0.5"
+                       style={{ background: 'var(--bg-muted)' }}>
+                    <Icon className="h-3.5 w-3.5" style={{ color: 'var(--text-base)' }} strokeWidth={2} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="text-sm font-semibold truncate" style={{ color: 'var(--text-hi)' }}>
+                        {tool.name}
+                      </span>
+                      {tool.tag === 'New' && (
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0"
+                              style={{ background: 'var(--oss-green-bg)', color: 'var(--oss-green)' }}>
+                          New
+                        </span>
+                      )}
+                      {tool.tag === 'Flagship' && (
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full flex-shrink-0"
+                              style={{ background: 'var(--bg-muted)', color: 'var(--text-muted)', border: '1px solid var(--border-light)' }}>
+                          ★
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs line-clamp-2" style={{ color: 'var(--text-faint)' }}>{tool.desc}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
+        ) : (
+          <div className="text-center py-16">
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>No tools match &quot;{q}&quot;</p>
+          </div>
+        )}
+
+        {/* CTA */}
+        <div className="mt-12 pt-8 section-divider text-center">
+          <p className="text-xs mb-3" style={{ color: 'var(--text-faint)' }}>
+            Missing a tool?{' '}
+            <a href="https://github.com/jasimvk/mydebugtools/issues"
+               target="_blank" rel="noopener noreferrer"
+               className="no-underline font-medium" style={{ color: 'var(--text-base)' }}>
+              Open an issue on GitHub
+              <ArrowRightIcon className="inline h-3 w-3 ml-0.5" />
+            </a>
+          </p>
         </div>
       </div>
     </div>

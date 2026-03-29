@@ -853,7 +853,7 @@ export default function JSONTools() {
             onClick={() => setActiveTab('text')}
             className={`px-6 py-3 font-medium transition-all relative ${
               activeTab === 'text'
-                ? 'text-orange-600 bg-white border-b-2 border-orange-600'
+                ? 'text-zinc-600 bg-white border-b-2 border-zinc-600'
                 : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50'
             }`}
             role="tab"
@@ -864,7 +864,7 @@ export default function JSONTools() {
             onClick={() => setActiveTab('tree')}
             className={`px-6 py-3 font-medium transition-all relative ${
               activeTab === 'tree'
-                ? 'text-orange-600 bg-white border-b-2 border-orange-600'
+                ? 'text-zinc-600 bg-white border-b-2 border-zinc-600'
                 : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50'
             }`}
             role="tab"
@@ -955,7 +955,7 @@ export default function JSONTools() {
           <textarea
             value={jsonInput}
             onChange={(e) => setJsonInput(e.target.value)}
-            className="w-full h-[600px] p-4 border border-gray-300 rounded-b-md font-mono text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white text-gray-900"
+            className="w-full h-[600px] p-4 border border-gray-300 rounded-b-md font-mono text-sm focus:outline-none focus:ring-2 focus:ring-zinc-500 bg-white text-gray-900"
             placeholder="Paste your JSON here..."
             spellCheck={false}
             style={{ 
@@ -978,7 +978,7 @@ export default function JSONTools() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search keys and values (strings, numbers, booleans, null)..."
-                  className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-orange-500 focus:border-orange-500"
+                  className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-zinc-500 focus:border-zinc-500"
                 />
                 {/* Search Icon */}
                 <svg 
@@ -1032,7 +1032,7 @@ export default function JSONTools() {
             {searchTerm && (
               <div className="text-xs text-gray-600 flex items-center gap-2 px-2">
                 <span className="inline-flex items-center gap-1">
-                  <svg className="h-3 w-3 text-orange-500" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="h-3 w-3 text-zinc-500" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                   <strong>{countSearchResults(parsedJson, searchTerm)}</strong> match{countSearchResults(parsedJson, searchTerm) !== 1 ? 'es' : ''} found
@@ -1246,7 +1246,7 @@ export default function JSONTools() {
                   <span className="text-sm font-medium text-gray-700">File Size</span>
                   <span className="text-lg font-bold text-purple-600">{jsonStats.size}</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-orange-50 rounded border-l-4 border-orange-500">
+                <div className="flex justify-between items-center p-3 bg-zinc-50 rounded border-l-4 border-zinc-500">
                   <span className="text-sm font-medium text-gray-700">Status</span>
                   <span className={`text-sm font-bold ${isValid ? 'text-green-600' : 'text-red-600'}`}>
                     {isValid ? '✓ Valid JSON' : '✗ Invalid JSON'}

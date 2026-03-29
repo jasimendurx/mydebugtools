@@ -1485,7 +1485,7 @@ print(response.json())`,
           
           return (
             <div key={key} className="ml-4 flex items-start">
-              <span className="text-[#FF6C37] font-medium">"{key}"</span>
+              <span className="text-zinc-900 font-medium">"{key}"</span>
               <span className="text-gray-500 mx-2">:</span>
               {isTokenField && isStringValue ? (
                 <button
@@ -1514,17 +1514,17 @@ print(response.json())`,
       {/* Left Sidebar - Collections (Postman-style) */}
       <div className="w-80 bg-white border-r border-gray-300 flex flex-col">
         {/* Sidebar Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-[#FF6C37]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-zinc-900">
           <h2 className="text-white font-semibold text-sm">Collections</h2>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setShowNewCollectionDialog(true)}
-              className="p-1.5 text-white hover:bg-[#ff5722] rounded transition-colors"
+              className="p-1.5 text-white hover:bg-zinc-800 rounded transition-colors"
               title="New Collection"
             >
               <PlusIcon className="h-4 w-4" />
             </button>
-            <label className="p-1.5 text-white hover:bg-[#ff5722] rounded cursor-pointer transition-colors" title="Import Collection">
+            <label className="p-1.5 text-white hover:bg-zinc-800 rounded cursor-pointer transition-colors" title="Import Collection">
               <ArrowDownOnSquareIcon className="h-4 w-4" />
               <input
                 type="file"
@@ -1542,7 +1542,7 @@ print(response.json())`,
                   setTimeout(() => setSyncingCollections(false), 1000);
                 }}
                 disabled={syncingCollections}
-                className="p-1.5 text-white hover:bg-[#ff5722] rounded transition-colors disabled:opacity-50"
+                className="p-1.5 text-white hover:bg-zinc-800 rounded transition-colors disabled:opacity-50"
                 title="Sync Collections"
               >
                 <ArrowPathIcon className={`h-4 w-4 ${syncingCollections ? 'animate-spin' : ''}`} />
@@ -1581,7 +1581,7 @@ print(response.json())`,
                           <PlusIcon className="h-3 w-3" />
                         )}
                       </button>
-                      <FolderIcon className="h-4 w-4 text-[#FF6C37] flex-shrink-0" />
+                      <FolderIcon className="h-4 w-4 text-zinc-900 flex-shrink-0" />
                       <span className="text-sm font-medium text-gray-900 truncate">{collection.name}</span>
                       <span className="text-xs text-gray-500 flex-shrink-0">({collection.requests.length})</span>
                     </div>
@@ -1689,7 +1689,7 @@ print(response.json())`,
                 </button>
                 <button
                   onClick={() => setShowSaveDialog(true)}
-                  className="px-3 py-1.5 text-sm font-medium bg-[#FF6C37] text-white rounded hover:bg-[#ff5722] transition-colors flex items-center gap-1.5"
+                  className="px-3 py-1.5 text-sm font-medium bg-zinc-900 text-white rounded hover:bg-zinc-800 transition-colors flex items-center gap-1.5"
                 >
                   <DocumentDuplicateIcon className="h-4 w-4" />
                   Save
@@ -1699,7 +1699,7 @@ print(response.json())`,
             {!session && (
               <button
                 onClick={() => setShowAuthModal(true)}
-                className="px-4 py-1.5 text-sm font-medium bg-white text-[#FF6C37] border-2 border-[#FF6C37] rounded hover:bg-[#FF6C37] hover:text-white transition-colors"
+                className="px-4 py-1.5 text-sm font-medium bg-white text-zinc-900 border-2 border-zinc-900 rounded hover:bg-zinc-900 hover:text-white transition-colors"
                 title="Sync collections across devices"
               >
                 Save My Workspace
@@ -1785,7 +1785,7 @@ print(response.json())`,
                   value={saveRequestName}
                   onChange={(e) => setSaveRequestName(e.target.value)}
                   placeholder="e.g., Get User Profile"
-                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#FF6C37]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-zinc-900"
                 />
               </div>
 
@@ -1796,7 +1796,7 @@ print(response.json())`,
                       onChange={(e) => setSaveRequestDescription(e.target.value)}
                       placeholder="Describe what this request does..."
                       rows={3}
-                      className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#FF6C37]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-zinc-900"
                     />
                   </div>
 
@@ -1805,7 +1805,7 @@ print(response.json())`,
                     <select
                       value={selectedCollectionId}
                       onChange={(e) => setSelectedCollectionId(e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#FF6C37]"
+                      className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-zinc-900"
                     >
                       <option value="">Select a collection</option>
                       {collections.map((collection) => (
@@ -1838,7 +1838,7 @@ print(response.json())`,
               <button
                 onClick={saveCurrentRequestToCollection}
                 disabled={!saveRequestName.trim() || !selectedCollectionId}
-                className="px-4 py-2 text-sm font-medium bg-[#FF6C37] text-white rounded hover:bg-[#ff5722] disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-zinc-900 text-white rounded hover:bg-zinc-800 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
               >
                 Save Request
               </button>
@@ -1861,7 +1861,7 @@ print(response.json())`,
                   value={newCollectionName}
                   onChange={(e) => setNewCollectionName(e.target.value)}
                   placeholder="e.g., User API, Payment Endpoints"
-                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#FF6C37]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-zinc-900"
                   autoFocus
                 />
               </div>
@@ -1873,7 +1873,7 @@ print(response.json())`,
                   onChange={(e) => setNewCollectionDescription(e.target.value)}
                   placeholder="Describe this collection..."
                   rows={3}
-                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#FF6C37]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-zinc-900"
                 />
               </div>
             </div>
@@ -1892,7 +1892,7 @@ print(response.json())`,
               <button
                 onClick={createCollection}
                 disabled={!newCollectionName.trim()}
-                className="px-4 py-2 text-sm font-medium bg-[#FF6C37] text-white rounded hover:bg-[#ff5722] disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-zinc-900 text-white rounded hover:bg-zinc-800 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
               >
                 Create Collection
               </button>
@@ -1950,7 +1950,7 @@ print(response.json())`,
           <div className="bg-white rounded-lg p-6 max-w-lg w-full mx-4 shadow-2xl">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <LightBulbIcon className="h-6 w-6 text-indigo-600" />
+                <LightBulbIcon className="h-6 w-6 text-zinc-700" />
                 Bearer Token Quick Setup
               </h3>
               <button
@@ -1970,14 +1970,14 @@ print(response.json())`,
                 <div key={step} className="flex items-center flex-1">
                   <div className={`flex items-center justify-center w-10 h-10 rounded-full font-bold ${
                     bearerSetupStep >= step
-                      ? 'bg-[#FF6C37] text-white'
+                      ? 'bg-zinc-900 text-white'
                       : 'bg-gray-200 text-gray-500'
                   }`}>
                     {step}
                   </div>
                   {step < 3 && (
                     <div className={`flex-1 h-1 mx-2 ${
-                      bearerSetupStep > step ? 'bg-[#FF6C37]' : 'bg-gray-200'
+                      bearerSetupStep > step ? 'bg-zinc-900' : 'bg-gray-200'
                     }`} />
                   )}
                 </div>
@@ -1996,7 +1996,7 @@ print(response.json())`,
                     value={wizardLoginUrl}
                     onChange={(e) => setWizardLoginUrl(e.target.value)}
                     placeholder="https://api.example.com/auth/login"
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37]"
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900"
                     autoFocus
                   />
                   <p className="text-sm text-gray-500 mt-2">
@@ -2017,7 +2017,7 @@ print(response.json())`,
                     value={wizardRequestPayload}
                     onChange={(e) => setWizardRequestPayload(e.target.value)}
                     placeholder='{"username": "your_username", "password": "your_password"}'
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37] font-mono text-sm"
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900 font-mono text-sm"
                     rows={8}
                     autoFocus
                   />
@@ -2040,7 +2040,7 @@ print(response.json())`,
                     value={wizardTokenPath}
                     onChange={(e) => setWizardTokenPath(e.target.value)}
                     placeholder="access_token"
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6C37] focus:border-[#FF6C37]"
+                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:border-zinc-900"
                   />
                   <p className="text-sm text-gray-500 mt-2">
                     Where is the token in the response? Examples: <code className="bg-gray-100 px-1.5 py-0.5 rounded">access_token</code>, <code className="bg-gray-100 px-1.5 py-0.5 rounded">data.token</code>, <code className="bg-gray-100 px-1.5 py-0.5 rounded">result.jwt</code>
@@ -2071,7 +2071,7 @@ print(response.json())`,
               </button>
               <button
                 onClick={setupBearerTokenWizard}
-                className="px-6 py-3 text-sm font-bold bg-[#FF6C37] text-white rounded-lg hover:bg-[#ff5722] transition-colors shadow-sm hover:shadow-md"
+                className="px-6 py-3 text-sm font-bold bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition-colors shadow-sm hover:shadow-md"
               >
                 {bearerSetupStep === 3 ? 'Test & Configure' : 'Next'}
               </button>
@@ -2152,7 +2152,7 @@ print(response.json())`,
                 </button>
                 <button
                   onClick={confirmTokenSetup}
-                  className="flex-1 px-4 py-3 text-sm font-bold bg-[#FF6C37] text-white rounded-lg hover:bg-[#ff5722] transition-colors shadow-sm hover:shadow-md"
+                  className="flex-1 px-4 py-3 text-sm font-bold bg-zinc-900 text-white rounded-lg hover:bg-zinc-800 transition-colors shadow-sm hover:shadow-md"
                 >
                   Configure Bearer Auth
                 </button>
@@ -2171,14 +2171,14 @@ print(response.json())`,
                 key={tab.id}
                 className={`group flex items-center gap-2 px-4 py-2.5 border-r border-gray-200 cursor-pointer transition-colors min-w-fit ${
                   activeTabIndex === index
-                    ? 'bg-white border-b-2 border-b-[#FF6C37]'
+                    ? 'bg-white border-b-2 border-b-zinc-900'
                     : 'bg-gray-50 hover:bg-gray-100'
                 }`}
                 onClick={() => setActiveTabIndex(index)}
                 onDoubleClick={() => startRenaming(index)}
               >
                 <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                  activeTabIndex === index ? 'bg-[#FF6C37] text-white' : 'bg-gray-300 text-gray-700'
+                  activeTabIndex === index ? 'bg-zinc-900 text-white' : 'bg-gray-300 text-gray-700'
                 }`}>
                   {tab.method}
                 </span>
@@ -2193,7 +2193,7 @@ print(response.json())`,
                       if (e.key === 'Escape') setRenamingTabIndex(null);
                     }}
                     onClick={(e) => e.stopPropagation()}
-                    className="w-32 px-2 py-0.5 text-sm border border-[#FF6C37] rounded focus:outline-none"
+                    className="w-32 px-2 py-0.5 text-sm border border-zinc-900 rounded focus:outline-none"
                     autoFocus
                   />
                 ) : (
@@ -2204,7 +2204,7 @@ print(response.json())`,
                   </span>
                 )}
                 {tab.hasUnsavedChanges && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF6C37]" title="Unsaved changes" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-zinc-900" title="Unsaved changes" />
                 )}
                 {tab.authConfig && tab.authConfig.type !== 'none' && (
                   <span title={`Auth: ${tab.authConfig.type}`}>
@@ -2250,7 +2250,7 @@ print(response.json())`,
               onChange={(e) => setMethod(e.target.value as HttpMethod)}
               className={`px-3 py-2 border border-gray-300 rounded font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[100px] ${
                 method === 'GET' ? 'text-green-600' :
-                method === 'POST' ? 'text-orange-600' :
+                method === 'POST' ? 'text-zinc-600' :
                 method === 'PUT' ? 'text-yellow-600' :
                 method === 'DELETE' ? 'text-red-600' :
                 'text-gray-600'
@@ -2278,7 +2278,7 @@ print(response.json())`,
             <button
               onClick={handleSubmit}
               disabled={loading || !url.trim()}
-              className="px-6 py-2 bg-[#6366F1] hover:bg-[#5558E3] text-white text-sm font-semibold rounded disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+              className="px-6 py-2 bg-zinc-900 hover:bg-zinc-700 text-white text-sm font-semibold rounded disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-2"
             >
               {loading ? (
                 <>
@@ -2328,7 +2328,7 @@ print(response.json())`,
               onClick={() => setActiveTab('params')}
               className={`px-4 py-3 text-sm font-medium transition-colors relative ${
                 activeTab === 'params'
-                  ? 'text-gray-900 border-b-2 border-orange-500'
+                  ? 'text-gray-900 border-b-2 border-zinc-500'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -2338,7 +2338,7 @@ print(response.json())`,
               onClick={() => setActiveTab('authorization')}
               className={`px-4 py-3 text-sm font-medium transition-colors relative ${
                 activeTab === 'authorization'
-                  ? 'text-gray-900 border-b-2 border-orange-500'
+                  ? 'text-gray-900 border-b-2 border-zinc-500'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -2348,7 +2348,7 @@ print(response.json())`,
               onClick={() => setActiveTab('headers')}
               className={`px-4 py-3 text-sm font-medium transition-colors relative ${
                 activeTab === 'headers'
-                  ? 'text-gray-900 border-b-2 border-orange-500'
+                  ? 'text-gray-900 border-b-2 border-zinc-500'
                   : 'text-gray-600 hover:text-gray-900'
               }`}
             >
@@ -2358,7 +2358,7 @@ print(response.json())`,
               onClick={() => method !== 'GET' && setActiveTab('body')}
               className={`px-4 py-3 text-sm font-medium transition-colors relative ${
                 activeTab === 'body' && method !== 'GET'
-                  ? 'text-gray-900 border-b-2 border-orange-500'
+                  ? 'text-gray-900 border-b-2 border-zinc-500'
                   : method === 'GET'
                   ? 'text-gray-400 cursor-not-allowed'
                   : 'text-gray-600 hover:text-gray-900'
@@ -2396,7 +2396,7 @@ print(response.json())`,
                 <p className="text-sm text-gray-600">Configure authentication for your request (applies to all tabs automatically)</p>
                 <button
                   onClick={() => setShowBearerSetupWizard(true)}
-                  className="px-4 py-2 text-sm font-medium bg-[#FF6C37] text-white rounded hover:bg-[#ff5722] transition-colors flex items-center gap-2"
+                  className="px-4 py-2 text-sm font-medium bg-zinc-900 text-white rounded hover:bg-zinc-800 transition-colors flex items-center gap-2"
                 >
                   <WrenchIcon className="h-4 w-4" />
                   Quick Setup Bearer Token
@@ -2408,7 +2408,7 @@ print(response.json())`,
                   <select
                     value={authConfig.type}
                     onChange={(e) => setAuthConfig({ ...authConfig, type: e.target.value as AuthType })}
-                    className="w-full max-w-xs px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-[#FF6C37] focus:border-transparent"
+                    className="w-full max-w-xs px-3 py-2 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-zinc-900 focus:border-transparent"
                   >
                     <option value="none">No Auth</option>
                     <option value="bearer">Bearer Token</option>
@@ -2437,7 +2437,7 @@ print(response.json())`,
                                 tokenExpiry: decoded?.exp
                               });
                             }}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-[#FF6C37] focus:border-transparent"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-md font-mono text-sm focus:ring-2 focus:ring-zinc-900 focus:border-transparent"
                           />
                         </div>
                         {authConfig.token && decodeJWT(authConfig.token) && (
@@ -2471,7 +2471,7 @@ print(response.json())`,
                                             </span>
                                           )
                                         ) : minutesUntilExpiry < 5 ? (
-                                          <span className="text-orange-600 font-medium flex items-center gap-1.5">
+                                          <span className="text-zinc-600 font-medium flex items-center gap-1.5">
                                             <ClockIcon className="h-4 w-4" />
                                             Expires in {minutesUntilExpiry}m {secondsUntilExpiry % 60}s
                                           </span>
@@ -2514,7 +2514,7 @@ print(response.json())`,
                                           });
                                           alert('Token expiry set to 30 seconds!\n\nWatch the countdown timer above.\nMake a request after 30 seconds to test auto-refresh.');
                                         }}
-                                        className="px-3 py-1.5 text-[10px] font-medium bg-orange-100 text-orange-700 hover:bg-orange-200 rounded transition-colors flex items-center gap-1"
+                                        className="px-3 py-1.5 text-[10px] font-medium bg-zinc-100 text-zinc-700 hover:bg-zinc-200 rounded transition-colors flex items-center gap-1"
                                       >
                                         <ClockIcon className="h-3 w-3" />
                                         Expire in 30s
@@ -2542,7 +2542,7 @@ print(response.json())`,
                 <p className="text-sm text-gray-600">Headers are sent with every request</p>
                 <button
                   onClick={addHeader}
-                  className="px-4 py-2 text-sm font-medium text-[#FF6C37] hover:bg-orange-50 rounded transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-zinc-900 hover:bg-zinc-50 rounded transition-colors"
                 >
                   + Add Header
                 </button>
@@ -2554,7 +2554,7 @@ print(response.json())`,
                   <p className="text-sm mb-2">No headers added yet</p>
                   <button 
                     onClick={addHeader} 
-                    className="text-[#FF6C37] hover:text-[#ff5722] text-sm font-medium"
+                    className="text-zinc-900 hover:text-zinc-800 text-sm font-medium"
                   >
                     Add your first header
                   </button>
@@ -2576,7 +2576,7 @@ print(response.json())`,
                           type="checkbox"
                           checked={header.enabled}
                           onChange={(e) => handleHeaderChange(index, 'enabled', e.target.checked)}
-                          className="rounded text-[#FF6C37] focus:ring-[#FF6C37] cursor-pointer"
+                          className="rounded text-zinc-900 focus:ring-zinc-900 cursor-pointer"
                         />
                       </div>
                       <div className="col-span-5">
@@ -2661,7 +2661,7 @@ print(response.json())`,
                           // Ignore formatting errors
                         }
                       }}
-                      className="px-3 py-1.5 text-xs font-medium text-[#FF6C37] hover:bg-orange-50 rounded transition-colors"
+                      className="px-3 py-1.5 text-xs font-medium text-zinc-900 hover:bg-zinc-50 rounded transition-colors"
                     >
                       Beautify
                     </button>
@@ -2723,7 +2723,7 @@ print(response.json())`,
                 <select
                   value={activeEnvironment}
                   onChange={(e) => setActiveEnvironment(e.target.value)}
-                  className="px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#FF6C37]"
+                  className="px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-zinc-900"
                 >
                   {environments.map((env) => (
                     <option key={env.name} value={env.name}>{env.name}</option>
@@ -2753,7 +2753,7 @@ print(response.json())`,
                       setEnvironments(newEnvironments);
                     }}
                     placeholder="Variable name (e.g., api_url)"
-                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#FF6C37]"
+                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-zinc-900"
                   />
                   <input
                     type="text"
@@ -2765,7 +2765,7 @@ print(response.json())`,
                       setEnvironments(newEnvironments);
                     }}
                     placeholder="Value (e.g., https://api.example.com)"
-                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#FF6C37]"
+                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-zinc-900"
                   />
                   <button
                     onClick={() => {
@@ -2795,7 +2795,7 @@ print(response.json())`,
                   newEnvironments[envIndex].variables.push({ key: '', value: '' });
                   setEnvironments(newEnvironments);
                 }}
-                className="w-full px-4 py-2 text-sm font-medium text-[#FF6C37] bg-orange-50 rounded-lg hover:bg-orange-100 border border-orange-200"
+                className="w-full px-4 py-2 text-sm font-medium text-zinc-900 bg-zinc-50 rounded-lg hover:bg-zinc-100 border border-zinc-200"
               >
                 + Add Variable
               </button>
@@ -2817,7 +2817,7 @@ print(response.json())`,
                     responseMetrics.status >= 200 && responseMetrics.status < 300
                       ? 'text-green-600'
                       : responseMetrics.status >= 400 && responseMetrics.status < 500
-                      ? 'text-orange-600'
+                      ? 'text-zinc-600'
                       : 'text-red-600'
                   }`}>
                     {responseMetrics.status} • {getStatusText(responseMetrics.status)}
@@ -2856,7 +2856,7 @@ print(response.json())`,
                   onClick={() => setShowResponseBody(true)}
                   className={`px-4 py-3 text-sm font-medium transition-colors ${
                     showResponseBody
-                      ? 'text-orange-600 border-b-2 border-orange-500'
+                      ? 'text-zinc-600 border-b-2 border-zinc-500'
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -2869,7 +2869,7 @@ print(response.json())`,
                   }}
                   className={`px-4 py-3 text-sm font-medium transition-colors ${
                     showResponseHeaders && !showResponseBody
-                      ? 'text-orange-600 border-b-2 border-orange-500'
+                      ? 'text-zinc-600 border-b-2 border-zinc-500'
                       : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
@@ -3028,7 +3028,7 @@ print(response.json())`,
                                 Token expired
                               </span>
                             ) : minutesUntilExpiry < 5 ? (
-                              <span className="text-orange-600 font-medium flex items-center gap-1.5">
+                              <span className="text-zinc-600 font-medium flex items-center gap-1.5">
                                 <ClockIcon className="h-4 w-4" />
                                 Expires in {minutesUntilExpiry} minutes
                               </span>
@@ -3075,7 +3075,7 @@ print(response.json())`,
                       />
                       <button
                         onClick={refreshAccessToken}
-                        className="px-3 py-1.5 bg-[#FF6C37] hover:bg-[#ff5722] text-white text-sm rounded"
+                        className="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white text-sm rounded"
                       >
                         Refresh Token Now
                       </button>
@@ -3212,7 +3212,7 @@ print(response.json())`,
                 type="checkbox"
                 checked={autoFormat}
                 onChange={(e) => setAutoFormat(e.target.checked)}
-                className="rounded border-gray-300 text-[#FF6C37] focus:ring-[#FF6C37] w-4 h-4"
+                className="rounded border-gray-300 text-zinc-900 focus:ring-zinc-900 w-4 h-4"
               />
             </div>
             <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -3224,7 +3224,7 @@ print(response.json())`,
                 type="checkbox"
                 checked={autoSave}
                 onChange={(e) => setAutoSave(e.target.checked)}
-                className="rounded border-gray-300 text-[#FF6C37] focus:ring-[#FF6C37] w-4 h-4"
+                className="rounded border-gray-300 text-zinc-900 focus:ring-zinc-900 w-4 h-4"
               />
             </div>
           </div>
@@ -3301,11 +3301,11 @@ print(response.json())`,
             {/* Footer */}
             <p className="mt-4 text-center text-xs text-gray-500">
               By connecting, you agree to our{' '}
-              <a href="/terms-of-service" className="text-[#FF6C37] hover:underline">
+              <a href="/terms-of-service" className="text-zinc-900 hover:underline">
                 Terms of Service
               </a>
               {' '}and{' '}
-              <a href="/privacy-policy" className="text-[#FF6C37] hover:underline">
+              <a href="/privacy-policy" className="text-zinc-900 hover:underline">
                 Privacy Policy
               </a>
             </p>

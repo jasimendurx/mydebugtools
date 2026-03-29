@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#FF6C37',
+  themeColor: '#09090b',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -79,7 +79,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className={`${inter.className} antialiased bg-white text-gray-900 min-h-screen flex flex-col`}>
+      <body className={`${inter.className} antialiased min-h-screen flex flex-col`} style={{ background: 'var(--bg-base)', color: 'var(--text-primary)' }}>
         {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
           <Script
             id="adsbygoogle-init"
